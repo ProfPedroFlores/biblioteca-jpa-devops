@@ -43,9 +43,22 @@ pipeline {
             }
         }
 
+        stage('Logs da Aplicação') {
+            steps {
+                echo 'Aguardando a execução da aplicação...'
+
+                sleep time: 30, unit: 'SECONDS'
+
+                echo 'Exibindo o resultado da aplicação Java...'
+
+                bat 'docker compose logs app'
+            }
+        }
+
         stage('Verificar Containers') {
             steps {
                 echo 'Containers criados pelo Docker Compose:'
+
                 bat 'docker compose ps'
             }
         }
