@@ -3,8 +3,6 @@ services:
   mysql:
     image: mysql:8.0
 
-    container_name: biblioteca-mysql
-
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -23,8 +21,6 @@ services:
 
   app:
     build: .
-
-    container_name: biblioteca-app
 
     depends_on:
       mysql:
