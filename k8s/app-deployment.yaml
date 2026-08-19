@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: biblioteca-app
+
+spec:
+  replicas: 3 # Estado desejado: 3 replicas (pods)
+
+  selector:
+    matchLabels:
+      app: biblioteca
+
+  template:
+    metadata:
+      labels:
+        app: biblioteca
+
+    spec:
+      containers:
+        - name: biblioteca
+          image: biblioteca-jpa:latest # Cada pod executará a imagem biblioteca-jpa:latest
+          imagePullPolicy: Never
+
+          env:
+            - name: DB_URL
+              value: "jdbc:mysql://host.docker.internal:3306/biblioteca_jpa"
+
+            - name: DB_USER
+              value: "root"
+
+            - name: DB_PASSWORD
+              value: "root"

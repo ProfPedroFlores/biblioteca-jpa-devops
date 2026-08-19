@@ -32,5 +32,23 @@ public class DevOpsApplication {
         }
 
         System.out.println("\nAplicação executada com sucesso!");
+
+        try {
+
+            while (true) {
+
+                Thread.sleep(30000);
+
+                System.out.println(
+                        "Biblioteca JPA continua em execução..."
+                );
+            }
+
+        } catch (InterruptedException e) {
+
+            System.out.println("Aplicação encerrada.");
+
+            Thread.currentThread().interrupt();
+        }
     }
 }
